@@ -1,0 +1,87 @@
+{
+  "layer": "top",
+  "margin-top": 5,
+  //"width": 1000,
+  "modules-left": ["sway/workspaces", "sway/mode"],
+  "modules-center": ["clock",],
+  "modules-right": ["backlight", "custom/network2", "wireplumber", "tray", "battery","custom/power"],
+
+  "clock": {
+    //"tooltip-format": "<big>{:%Y %B}</big>\n<tt><small>{calendar}</small></tt>",
+    //"interval": 10,
+    "tooltip":false,
+    "tooltip-format": "{:%Y-%m-%d %H:%M}",
+    "format-alt": "{:%d-%m-%Y}"
+  },
+
+  "wireplumber": {
+    "format": "{volume}% {icon}",
+    "tooltip": false,
+    "format-muted": "󰖁",
+    "format-icons": ["", ""],
+    "on-click": "pavucontrol"
+  },
+
+  "sway/workspaces": {
+    "persistent-workspaces": {
+      "1": ["eDP-1"],
+      "2": ["eDP-1"],
+      "3": ["eDP-1"],
+      "4": ["eDP-1"],
+      "5": ["eDP-1"],
+      "6": ["DP-2"],
+      "7": ["DP-2"],
+      "8": ["DP-2"],
+      "9": ["DP-2"]
+    }
+  },
+
+  "custom/power": {
+    "format" : "⏻",
+    "tooltip": false,
+    "menu": "on-click",
+    "menu-file": "/usr/share/waybar/custom_modules/power_menu.xml", // Menu file in resources folder
+    "menu-actions": {
+      "shutdown": "shutdown",
+      "reboot": "reboot",
+      "suspend": "systemctl suspend",
+      "hibernate": "systemctl hibernate"
+    }
+  },
+
+  "backlight": {
+    "tooltip": false,
+    "format": "{percent}% {icon}",
+    "format-icons": ["", "", "", "", "", "", "", "", ""]
+  },
+
+  "custom/network2": {
+    "tooltip": false,
+    "format": "{} ",
+    "format": "{}",
+    "exec": "ip -4 addr show br0 | grep -oP '(?<=inet\\s)\\d+(\\.\\d+){3}' | head -n1",
+    "interval": 15
+  },
+  "tray": { 
+    //"icon-size": 21, 
+    "spacing": 10 
+  },
+  "sway/mode": {
+    "format": "<span style=\"italic\">{}</span>"
+  },
+  "battery": {
+        "states": {
+            // "good": 95,
+            "warning": 30,
+            "critical": 15
+        },
+        "format": "{capacity}% {icon}",
+        "format-full": "{capacity}% {icon}",
+        "format-charging": "{capacity}% 󰂄",
+        "format-plugged": "{capacity}% ",
+        "format-alt": "{time} {icon}",
+        // "format-good": "", // An empty format will hide the module
+        // "format-full": "",
+        "format-icons": ["", "", "", "", ""]
+  }
+}

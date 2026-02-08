@@ -1,0 +1,83 @@
+* {
+    border: none;
+    font-family: "JetBrainsMono Nerd Font Propo", Roboto, Helvetica, Arial, sans-serif;
+    font-size: 16px;
+
+    min-height: 0;
+    margin: 0;
+    padding: 0;
+}
+
+window#waybar {
+    /*background: rgba(43, 48, 59, 0.5);*/
+    background: transparent;
+    color: white;
+}
+
+tooltip {
+  background: rgba(43, 48, 59, 0.5);
+  border: 1px solid rgba(100, 114, 125, 0.5);
+}
+tooltip label {
+  color: white;
+}
+
+#workspaces button {
+    /*transition: all 200ms ease-in-out;*/
+    transition: none;
+    padding: 0 5px;
+    margin: 0 1px;
+    background: rgba(18, 18, 18, 0.2);
+    color: #e8eaed;
+    border: 1px solid #434343;
+}
+
+/* --- DESACTIVAR COMPLETAMENTE EFECTOS DE HOVER EN WORKSPACES --- */
+
+
+/*#workspaces button:hover {
+  box-shadow: inset 0 2px 6px rgba(100, 200, 255, 0.4);
+    box-shadow: none;
+    text-shadow: none;
+}*/
+
+
+#workspaces button.focused,
+#workspaces button.visible {
+	min-width: 50px;
+	background: #e8eaed;
+	color: #121212;
+	border: none;
+	border-radius: 100px
+}
+
+#clock {
+    font-weight: 700;
+}
+
+#wireplumber,
+#custom-power,
+#custom-network2,
+#battery {
+    background-color: #ef9f86;
+    color: #121212;
+    padding: 0 5px;
+    margin: 0 5px;
+    border-radius: 5px;
+}
+
+#wireplumber {
+   background-color: #1c3e48;
+  color: #e8eaed
+}
+
+#custom-power {
+   background-color: alpha(#121212, 0.2);
+   color: #e8eaed;
+   border: 1px solid #4b4b4b;
+}
+
+#backlight {
+  padding: 0 5px;
+  margin: 0 5px;
+}
